@@ -1,9 +1,1 @@
-/* Bloqueio central de rolagem: inclui modais inseridos depois e modais sobrepostos. */
-(()=>{
- const stack=[];
- const sync=()=>{for(let i=stack.length-1;i>=0;i--)if(!stack[i].isConnected||!stack[i].open)stack.splice(i,1);document.querySelectorAll('dialog').forEach(d=>d.classList.toggle('modal-underlay',d.open&&d!==stack.at(-1)));};
- const nativeShow=HTMLDialogElement.prototype.showModal;
- HTMLDialogElement.prototype.showModal=function(){nativeShow.call(this);const i=stack.indexOf(this);if(i>=0)stack.splice(i,1);stack.push(this);sync();};
- document.addEventListener('close',sync,true);
- new MutationObserver(sync).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['open']});
-})();
+(()=>{const t=[],o=()=>{for(let e=t.length-1;e>=0;e--)(!t[e].isConnected||!t[e].open)&&t.splice(e,1);document.querySelectorAll("dialog").forEach(e=>e.classList.toggle("modal-underlay",e.open&&e!==t.at(-1)))},n=HTMLDialogElement.prototype.showModal;HTMLDialogElement.prototype.showModal=function(){n.call(this);const e=t.indexOf(this);e>=0&&t.splice(e,1),t.push(this),o()},document.addEventListener("close",o,!0),new MutationObserver(o).observe(document.body,{childList:!0,subtree:!0,attributes:!0,attributeFilter:["open"]})})();
